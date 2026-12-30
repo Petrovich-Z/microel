@@ -1,0 +1,4 @@
+interface:
+  display_name: "Microel"
+  short_description: "Поиск, распознавание и учёт радиодеталей"
+  default_prompt: "Используй $microel, чтобы сверить детали проекта с запасами мастерской."

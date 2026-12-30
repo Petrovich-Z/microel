@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microel · Мастерская</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="/board.svg">
+<header><div class="wrap bar">
+<strong><i data-i="chip"></i>Microel</strong>
+<nav><button class="active" data-tab="0"><i data-i="box"></i>Каталог</button><button data-tab="1"><i data-i="pin"></i>Хранение</button><button data-tab="2"><i data-i="history"></i>Журнал</button><button data-tab="3"><i data-i="camera"></i>Очередь <span id="pending">0</span></button></nav>
+<span id="online">Подключение</span><a href="/api/backup" title="Скачать резервную копию базы" aria-label="Скачать резервную копию"><i data-i="download"></i></a>
+</div></header>
+<main class="wrap"><div class="heading"><h1>Компоненты</h1><div class="tools actions"><button id="pairPhone"><i data-i="qr"></i>QR для телефона</button><button class="blue" id="add"><i data-i="plus"></i>Добавить компонент</button></div></div>
+<div id="layout"><aside></aside>
+<section><div class="tools"><label class="search"><i data-i="search"></i><input id="q" type="search" placeholder="Поиск по названию, маркировке, параметрам…" aria-label="Поиск"><kbd>/</kbd></label>
+<select id="filter" aria-label="Остаток"><option value="">Все остатки</option><option value="yes">В наличии</option><option value="low">Докупить</option><option value="zero">Закончились</option></select>
+<div class="switch"><button id="grid" class="chosen" title="Плитка"><i data-i="grid"></i></button><button id="list" title="Список"><i data-i="list"></i></button></div></div>
+<div id="results"></div></section></div></main>
+<dialog></dialog><div id="toast" role="status" hidden></div>
+<script src="/app.js"></script></html>

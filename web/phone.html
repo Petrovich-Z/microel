@@ -1,0 +1,27 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microel · Инвентаризация</title><link rel="stylesheet" href="/phone.css">
+<header><div><strong>Microel</strong><span id="status">Подключение…</span></div></header>
+<main><div class="row"><h1>Инвентаризация</h1><span id="count">Отправлено 0</span></div>
+<form><fieldset disabled>
+<section><label class="row">Режим чемодана<input type="checkbox" id="keep" role="switch"></label>
+<p id="tip">Укажите место хранения для этой позиции.</p>
+<select id="storage" aria-label="Место хранения"></select>
+<input type="text" id="place" maxlength="250" placeholder="Название нового места" aria-label="Новое место хранения" hidden></section>
+<section>
+<div class="modes" role="group" aria-label="Режим съёмки">
+<button type="button" id="single" aria-pressed="true">Одна позиция</button>
+<button type="button" id="bulk" aria-pressed="false">Россыпью</button>
+</div>
+<div class="row"><b id="subject">Фото одной позиции</b><small id="total">0 / 6</small></div>
+<p id="guide">Снимите общий вид, маркировку и оборот.</p>
+<div id="preview"></div>
+<input hidden id="camera" type="file" accept="image/*" capture="environment">
+<input hidden id="gallery" type="file" accept="image/*" multiple>
+<div class="row"><button type="button" id="shoot"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Снять фото</button><button type="button" id="pick">Из галереи</button></div></section>
+<section><div class="row" id="amount"><label for="qty">Количество</label><div class="step"><button id="less" type="button">−</button><input id="qty" type="number" inputmode="numeric" min="1" max="1000000000" required value="1"><button id="more" type="button">+</button></div></div>
+<small id="autoCount" hidden>Количество по каждому номиналу определим при разборе в Codex.</small>
+<textarea id="notes" rows="2" maxlength="1000" placeholder="Подсказка для распознавания или номер ячейки" aria-label="Заметка"></textarea></section>
+<button id="send" disabled>В очередь на разбор →</button>
+</fieldset></form><div id="message" role="status"></div>
+<footer>До отправки снимки хранятся только на этой странице.</footer></main>
+<script src="/phone.js"></script></html>

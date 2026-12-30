@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" fill="none">
+<defs>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.1" fill="#d0dcf3"/></pattern>
+<radialGradient id="fade"><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="mask"><ellipse cx="180" cy="108" rx="180" ry="105" fill="url(#fade)"/></mask>
+<linearGradient id="blue" x2="1" y2="1"><stop stop-color="#66b1ff"/><stop offset="1" stop-color="#2057e7"/></linearGradient>
+<path id="pcb" d="M76 102Q70 98 78 94L166 47Q175 42 184 47L284 99Q291 104 283 109L195 158Q187 163 178 158Z"/>
+<g id="leg" stroke-linejoin="round" stroke-width="4"><path stroke="#8ba4cd" d="M0 0v7l-7 4"/><path stroke="#edf5ff" d="M0 -2v7l-7 4"/></g>
+<g id="pins"><use href="#leg" x="0" y="0"/><use href="#leg" x="9" y="5"/><use href="#leg" x="18" y="10"/><use href="#leg" x="27" y="15"/><use href="#leg" x="36" y="20"/><use href="#leg" x="45" y="25"/></g>
+<g id="hole"><ellipse rx="6" ry="3.6" fill="#ebf6ff"/><ellipse rx="3.4" ry="2" fill="#1643a6"/></g>
+</defs>
+<path fill="url(#dots)" mask="url(#mask)" d="M0 0h360v210H0z"/>
+<g stroke="#9bbffe" stroke-width="1.4"><path d="M104 90H73L54 72H29m81 51H65l-22 22m206-62h36l20-18h22m-70 61h28l19 17h20"/><circle cx="26" cy="72" r="3"/><circle cx="41" cy="147" r="3"/><circle cx="330" cy="65" r="3"/><circle cx="327" cy="143" r="3"/></g>
+<use href="#pcb" y="22" fill="#e6efff"/><use href="#pcb" y="8" fill="#13358d"/><use href="#pcb" y="4" fill="#214bb9"/><use href="#pcb" fill="url(#blue)" stroke="#2462ea"/>
+<g stroke="#a7d6ff" stroke-width="1.5"><path d="M168 58l-27 15h-18m58-12 38 20h17l18 10m-30 8 26 14m-33-10 26 14m-33-10 26 14m-33-10 26 14m-33-10 26 14m-33-10 26 14M121 85l-16 9 28 15h13l53 29m-79-44 13 7h12l51 28m-30-19-32-16"/></g>
+<use href="#hole" x="94" y="99"/><use href="#hole" x="175" y="55"/><use href="#hole" x="268" y="104"/><use href="#hole" x="186" y="148"/>
+<path fill="#103795" d="M121 93l55-31 63 34-55 32z"/>
+<use href="#pins" x="135" y="87"/><use href="#pins" transform="translate(229 88) scale(-1 1)"/>
+<path fill="#142444" d="M124 72v13l59 33 54-30V74z"/><path fill="#263d68" d="M124 72l54-30 59 32-54 31z" stroke="#516e9a"/>
+<path stroke="#89adf6" stroke-width="2" d="M161 69l16-9 22 12-16 9z"/><ellipse cx="147" cy="73" rx="3" ry="1.8" fill="#bedaff"/>
+<g stroke="#245ff0" stroke-width="2.4" stroke-linecap="round"><path d="M93 39v12m-6-6h12m170 99v14m-7-7h14m-26-111v8m-4-4h8"/></g></svg>

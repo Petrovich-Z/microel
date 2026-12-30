@@ -1,0 +1,17 @@
+data/
+*.sqlite*
+node_modules/
+
+.npm-cache/
+.env*
+*.pem
+*.key
+*.pfx
+*.jpg
+*.jpeg
+*.webp
+*.png
+*.log
+*.db*
+*.bak
+__pycache__/
