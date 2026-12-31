@@ -3,9 +3,9 @@
 <header><div><strong>Microel</strong><span id="status">Подключение…</span></div></header>
 <main><div class="row"><h1>Инвентаризация</h1><span id="count">Отправлено 0</span></div>
 <form><fieldset disabled>
-<section><label class="row">Режим чемодана<input type="checkbox" id="keep" role="switch"></label>
-<p id="tip">Укажите место хранения для этой позиции.</p>
-<select id="storage" aria-label="Место хранения"></select>
+<section><label for="storage">Место хранения</label>
+<p id="tip">Выбор сохранится для следующих отправок в этой вкладке.</p>
+<select id="storage" required aria-label="Место хранения"></select>
 <input type="text" id="place" maxlength="250" placeholder="Название нового места" aria-label="Новое место хранения" hidden></section>
 <section>
 <div class="modes" role="group" aria-label="Режим съёмки">

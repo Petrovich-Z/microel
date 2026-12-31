@@ -66,6 +66,7 @@ export function service(file,options={}) {
      return {id:prev.id}
    }
    check(Array.isArray(b?.photos)&&b.photos.length>=1&&b.photos.length<=6,'Нужно от 1 до 6 кадров')
+   check(typeof b.location==='string'&&b.location.trim(),'Укажите место хранения')
    const mode=b.mode??'single'
    check(mode==='single'||mode==='bulk','Неизвестный режим')
    if(mode==='single')check(count(b.qty)&&b.qty>0,'Проверьте количество')

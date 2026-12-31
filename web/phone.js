@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s)
-const form=$('form'),lock=$('fieldset'),place=$('#place'),keep=$('#keep'),qty=$('#qty'),notes=$('#notes')
+const form=$('form'),lock=$('fieldset'),place=$('#place'),qty=$('#qty'),notes=$('#notes')
 const token=location.hash.slice(1)||sessionStorage.getItem('token')
 if(token)sessionStorage.setItem('token',token)
 history.replaceState(null,'','/')
@@ -28,22 +28,18 @@ function options(selected){
  storage.replaceChildren(new Option('Выберите место',''),...places.map((v,i)=>new Option(v,String(i))),new Option('＋ Новое место…','new'))
  storage.value=selected?(places.includes(selected)?String(places.indexOf(selected)):'new'):''
  place.value=storage.value==='new'?selected:''
- suitcase()
+ syncStorage()
 }
 function locationValue(){
  return storage.value==='new'?place.value.trim():storage.value===''?'':places[Number(storage.value)]
 }
-function suitcase(){
+function syncStorage(){
  place.hidden=storage.value!=='new'
  place.required=!place.hidden
- storage.required=keep.checked
- $('#tip').textContent=keep.checked?'Место сохранится для следующих отправок.':'Выберите из списка или добавьте новое место.'
- sessionStorage.setItem('keep',keep.checked?'1':'0')
- sessionStorage.setItem('place',keep.checked?locationValue():'')
+ sessionStorage.setItem('place',locationValue())
 }
-keep.checked=sessionStorage.getItem('keep')==='1'
-keep.onchange=place.oninput=suitcase
-storage.onchange=()=>{suitcase();if(!place.hidden)place.focus()}
+place.oninput=syncStorage
+storage.onchange=()=>{syncStorage();if(!place.hidden)place.focus()}
 function setMode(isBulk){
  bulk=isBulk
  sessionStorage.setItem('mode',bulk?'bulk':'single')
@@ -102,7 +98,7 @@ form.onsubmit=async e=>{
  e.preventDefault()
  if(lock.disabled||!photos.length)return
  const location=locationValue()
- if((keep.checked||storage.value==='new')&&!location)return message('Укажите место хранения',true)
+ if(!location)return message('Укажите место хранения',true)
  lock.disabled=true
  message('Сохраняю на компьютере…')
  const body=JSON.stringify({photos,mode:bulk?'bulk':'single',qty:bulk?null:+qty.value,location,notes:notes.value})
@@ -114,7 +110,7 @@ form.onsubmit=async e=>{
    const {id}=await api('/upload',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':key},body})
    photos=[];lastBody=null;qty.value=1;notes.value=''
    if(location&&!places.includes(location))places.push(location)
-   options(keep.checked?location:'')
+   options(location)
    sessionStorage.setItem('sent',String(++sent))
    draw()
    message('№'+id+' в очереди. '+(bulk?'Можно снимать следующую раскладку.':'Можно снимать следующую деталь.'))

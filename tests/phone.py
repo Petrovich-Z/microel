@@ -21,7 +21,7 @@ try:
   m.goto(link,wait_until='networkidle')
   m.wait_for_selector('.live')
   assert m.evaluate('document.documentElement.scrollWidth')==375
-  m.click('#keep')
+  assert m.locator('#storage:invalid').count()==1
   m.select_option('#storage','new')
   m.fill('#place','Ящик A')
   m.click('#more')
@@ -33,7 +33,6 @@ try:
   m.wait_for_selector('text=№1 в очереди')
   assert m.locator('#storage option:checked').inner_text()=='Ящик A' and m.input_value('#qty')=='1'
   assert m.input_value('#notes')==''
-  m.click('#keep')
   m.set_input_files('#camera',img)
   m.click('#send')
   m.wait_for_selector('text=№2 в очереди')
@@ -54,15 +53,15 @@ try:
   print(d.locator('.cards').inner_text())
   assert d.locator('.pic img').evaluate('(i)=>i.naturalWidth')>0
   m.reload(wait_until="networkidle")
-  m.select_option('#storage',label='Ящик A')
+  m.wait_for_selector('.live')
+  assert m.locator('#storage option:checked').inner_text()=='Ящик A'
   m.click('#bulk')
   assert not m.is_visible('#qty')
   m.set_input_files('#gallery',[img,img])
   m.wait_for_selector('#send:enabled')
-  m.screenshot(path='mobile-test.png',full_page=True)
   m.click('#send')
   m.wait_for_selector('text=№3 в очереди')
-  assert m.input_value('#storage')==''
+  assert m.input_value('#storage')!=''
   base=d.url+'api/'
   batch=d.request.get(base+'queue').json()[0]
   assert batch['mode']=='bulk' and batch['qty']==None

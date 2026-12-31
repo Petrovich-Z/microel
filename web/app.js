@@ -240,7 +240,7 @@ async function pair(){
  try{
    const info=await request('mobile/start','POST',{})
    if(!marker.isConnected||!dialog.open)return
-   modal('Съёмка с телефона','<p>Подключите телефон к домашнему Wi-Fi и наведите камеру на QR-код.</p><img class="qr" alt="Код для подключения телефона" src="'+info.qr+'"><div class="caption">'+esc(info.host)+' · до '+new Date(info.expires).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})+'</div><p>Выберите место хранения. Для разных деталей на одном снимке включите «Россыпью». Режим чемодана запомнит место.</p><small>Приём по HTTP без шифрования. Используйте только доверенную сеть. Закрытие окна оставит приём включённым.</small><footer><button id="stop">Завершить приём</button><button class="blue" id="goQueue">В очередь</button></footer>')
+   modal('Съёмка с телефона','<p>Подключите телефон к домашнему Wi-Fi и наведите камеру на QR-код.</p><img class="qr" alt="Код для подключения телефона" src="'+info.qr+'"><div class="caption">'+esc(info.host)+' · до '+new Date(info.expires).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})+'</div><p>Выберите место хранения. Для разных деталей на одном снимке включите «Россыпью». Место сохранится для следующих отправок.</p><small>Приём по HTTP без шифрования. Используйте только доверенную сеть. Закрытие окна оставит приём включённым.</small><footer><button id="stop">Завершить приём</button><button class="blue" id="goQueue">В очередь</button></footer>')
    $('#goQueue').onclick=()=>{dialog.close();$('[data-tab="3"]').click()}
    $('#stop').onclick=async()=>{
      try{await request('mobile/stop','POST',{});dialog.close();toast('Приём завершён');refresh()}catch(e){toast(e.message)}

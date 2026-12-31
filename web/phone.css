@@ -12,10 +12,6 @@ section{background:white;border:1px solid #dfe5ef;border-radius:16px;padding:16p
 label,b,button{font-weight:600}
 p{margin:4px 0 12px}
 input,button,textarea{font:inherit;border-radius:10px;padding:10px;border:1px solid #d6deeb;background:white;color:inherit;width:100%;min-width:0}
-input[type=checkbox]{appearance:none;width:46px;height:28px;padding:3px;border:0;border-radius:20px;background:#d6dfed;margin:0}
-input[type=checkbox]:before{content:'';display:block;background:white;width:22px;height:22px;border-radius:50%;transition:.2s}
-input:checked{background:#245ee9}
-input:checked:before{transform:translateX(18px)}
 button{font-weight:600;cursor:pointer;justify-content:center;min-height:46px;color:#2158d1;background:#eff4ff;border:0;touch-action:manipulation;font-size:15px}
 button:disabled{opacity:.5}
 svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
